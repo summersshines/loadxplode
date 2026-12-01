@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#10151c">
+<title>LoadXplode</title>
+<style>
+:root{--bg:#10151c;--p:#19212b;--p2:#222c38;--tx:#eef2f6;--mu:#93a1b1;--ac:#f2b134;--ok:#4fc08d;--ln:#2d3a48}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
+h1{font-size:26px;margin:0;padding:14px 16px 4px;letter-spacing:-.5px}h1 b{color:var(--ac)}
+h2{font-size:19px;margin:18px 0 6px}h3{font-size:16px;margin:0}
+main{padding:0 14px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--p);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mu);font-size:13px;padding:13px 2px;min-height:48px}
+nav button.on{color:var(--ac);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chip{min-width:46px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:var(--p);color:var(--tx);font-size:16px}
+.chip.on{background:var(--ac);color:#10151c;font-weight:700;border-color:var(--ac)}
+.chip.done::after{content:" ✓";color:var(--ok)}.chip.on.done::after{color:#10151c}
+.blk{background:var(--p);border-radius:12px;margin:12px 0;overflow:hidden;border-left:4px solid var(--ac)}
+.bh{padding:11px 14px;background:var(--p2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.bh span{color:var(--ac);font-size:14px;text-align:right}
+.ex{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--ln);min-height:56px}
+.box{flex:none;width:28px;height:28px;border:2px solid var(--mu);border-radius:8px;margin-top:1px}
+.ex.t .box{background:var(--ok);border-color:var(--ok);position:relative}
+.ex.t .box::after{content:"✓";position:absolute;inset:0;text-align:center;line-height:24px;color:#10151c;font-weight:900}
+.ex.t .nm{text-decoration:line-through;color:var(--mu)}
+.nm{font-weight:600}.rp{color:var(--ac);font-size:14px}.cu{color:var(--mu);font-size:14px}
+.btn{display:block;width:100%;min-height:50px;border-radius:12px;border:0;background:var(--ac);color:#10151c;font-size:16px;font-weight:700;margin:12px 0}
+.btn.g{background:var(--p2);color:var(--tx);border:1px solid var(--ln)}.btn.dn{background:var(--ok)}
+details{background:var(--p);border-radius:12px;margin:10px 0;border-left:4px solid var(--ac)}
+summary{padding:14px;font-weight:700;min-height:48px}
+details .ex:first-of-type{border-top:1px solid var(--ln)}
+p,li{color:#cfd8e1}.note{color:var(--mu);font-size:14px}
+textarea{width:100%;min-height:120px;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px;font-size:14px}
+.set{display:flex;align-items:center;gap:10px;margin:8px 0}.set input{width:70px;min-height:44px;font-size:16px;background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:0 10px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--ln);padding:8px 10px;text-align:left;font-size:15px}th{background:var(--p2);color:var(--ac)}td{color:#cfd8e1}ul,ol{padding-left:22px;margin:8px 0}h3{margin:18px 0 6px;color:var(--ac)}
+</style></head><body>
+<h1>Load<b>Xplode</b></h1><main id="m"></main>
+<nav id="nv"></nav>
+<script>
+const CD=`Supine Pelvic Tilts|15 reps|Put your belt in your belly button
+Supine Flexion Iso|15-30 sec|Chin & knees in your chest/Squeeze & hold
+Supine Diver Iso|15-30 sec|Elbows squeeze ears/Lift chest & shoulders
+Diver Leg Lift Iso|10 sec/leg|Same as above with single leg extension
+Elbow Plank Contract/Relax|10 sec on, 10 off x3|Tighten every muscle, relax every 10 sec
+Glute Side Kicks|15 reps/side|Knee dives and drives with a stable pelvis
+Supine Breathing|5 reps|Inhale for 5 counts/Exhale for 7/Hold for 3
+Thank yourself!||Take time to thank yourself for the hard work!`;
+const B={
+DW1:["Dynamic Warm Up 1",`Flexion/Extension|4 reps|Use the pelvis as the driver/Uniform curve of spine
+Side Bends|4 reps/side|Use the pelvis as the driver/Reach with arms
+Multi-Segmental Rotations|4 reps/direction|Anatomical position to start/Look behind you
+Hip Stretch|1 rep/side|Upper body quiet/Lower body rotates
+Rotational Sling Stretch|3 reps/side|Quiet upper body/Springy lower body
+Warrior Rotations|2 laps|Knees at 90/Rotate over forward knee`],
+DW2:["Dynamic Warm Up 2",`Skipping High Knees|2 laps|Stay tall/Drive energy into the ground
+Kick the Butt|2 laps|Stay tall/Hands behind butt/Hips extended
+Lateral Shuffle|2 laps|Light & springy/Quick change of direction
+Cariocas|2 laps|Upper body quiet/Lower body rotates
+Skaters|2 laps|Quiet upper body/Springy lower body
+Lunge with Rotation|2 laps|Knees at 90/Rotate over forward knee
+Lizard Crawls|2 laps|Get low/Elbow to knee/Reach
+Bear Crawls|2 laps|Support weight evenly between front & back paws`],
+DW3:["Dynamic Warm Up 3 (Movement Matrix)",`Sagittal Jab Steps|6 reps/leg|Resist flexion & extension
+Jab Step with Rotation|6 reps/leg|Rotate over fwd leg/Load & change direction
+Frontal Plane Shuffle|6 reps|Resist side bend
+Shuffle with Rotation|6 reps|Load & change direction
+Transverse Plane Pivot|6 reps/leg|Pivot and resist rotation
+Pivot with Rotation|6 reps/leg|Rotate, load & xplode`],
+HT1:["High Threshold 1",`Tall Kneeling Step Outs||Stay tall/No side bend as you step out
+High Low Wall Presses||Press hands into wall at 1&7, 5&11 o'clock
+Disassociation Push Up||Open chest/Stable lower body/Knee drive
+Lateral Lunge to Post||Good hip hinge/Drive off bent leg/Stick it
+3 Position Plank||Body moves as 1 piece/Elbows under shoulders
+Metabolic Step Up|30 sec work, 1 min rest x2|`],
+HT2:["High Threshold 2",`TK Step Outs w/ Rotation||Stay tall/Rotate over forward knee
+Single Leg Deadlift||Long spine/Belt buckle facing floor/Reach
+Push Up Shoulder Tap||Feet shoulder width/No weight shift
+High Lows Matrix||Single arm, 3 positions
+Lateral Bound Stick||Land soft/Hold each landing for 3 sec
+Around the World Bear Crawl||No weight shift/Unweight each limb & lift
+Metabolic Toe Taps|30 sec work, 1 min rest x2|`],
+HT3:["High Threshold 3",`TK Step Outs & Up||Rotate over fwd knee/Control up & down
+Single Leg Deadlift Reach||Elongate your spine/Reach/Control pelvis
+Resisted Lateral Bound||Absorb the landing & xplode
+HT Shoulder Taps||Hold top position for a count of 3
+Bent Arm Archer Turns||Stable lower body/Quality turn
+Bear Crawl 4 Square||Keep shoulders & pelvis parallel to floor
+Freestyle Skipping|2 min|Try different footwork`],
+ST1:["Strength/Power 1",`180 Jumps with Band|12 reps|Coil/Uncoil/Load & xplode
+Deadlift with Dumbbells|12 reps|Knees stay still/Push hips back/Brace
+1/2 Kneeling Chops|12/side|Pull to chest/Press to open hip
+1/2 Kneeling Lifts|12/side|Reach/Pull to chest/Press over shoulder
+Step Up Depth Jump|12 reps|Elbows wide/Stay tall/Land soft
+Split Stance Push|12 reps|Push without rotation in split stance
+Split Stance Pull|12 reps|Pull without rotation in split stance
+Timed Hangs|1 rep|Hang for time/Relaxed body
+5432 Shuttle Run||Cut laterally/Quick feet/Anti-lock brakes`],
+ST2:["Strength/Power 2",`180 Translation Jumps||Coil/Uncoil/Load & xplode
+Single Leg Deadlift||Pelvis perpendicular to floor/Long body
+1/2 Kneel Single Arm Row||Crush grip/Reach & pull/Rotate hand
+Square Stance Push||Push without rotation in square stance
+Square Stance Pull||Pull without rotation in square stance
+Hang Scap Ups||Lift using scap retraction & depression
+5432 Linear Shuttle||Get low/Quick feet/Anti-lock brakes`],
+PW1:["Power 1",`180 Jumps with Step||Land soft (make sure step is safe)
+High Pulls with Dumbbells||Lift with hip extension/Get elbows high
+Split Stance Rotary Push||Stable lower body/Punch and pull/Speed
+Split Stance Rotary Pull||Stable lower body/Punch and pull/Speed
+Lateral Bound 2 Ft Landing||Measure your jumps to maximise distance
+Single Arm Snatch||Keep weight close to chest/Get under it
+5432 Cross Over Shuttle||Cut laterally/Quick feet/Anti-lock brakes`],
+PW2:["Power 2",`Kettlebell Swings||Quality hip hinge/Drive hips forward
+Muscle Snatch Dumbbells||Quality hip hinge/High pull to snatch
+Lateral Bound 1 Foot Land||Jump as far as you can/Stick landing
+1 Arm Rot Press Sq Stance||Stable lower body/Punch and pull/Speed
+1 Arm Rot Pull Sq Stance||Match spine angle to resistance
+Single Arm Squat to Press||Sit into heels/Drive weight with legs
+Skipping Challenge||20x Free/Ski/Fwd-Back/Twist + 10 double unders`],
+CD:["Cool Down",CD]};
+const W=[0,[["DW1"],["HT1","2 sets"],["CD"]],[["DW1"],["HT2","2 sets"],["CD"]],[["DW1"],["HT1"],["HT2"],["CD"]],[["DW1"],["HT3","2 sets"],["CD"]],[["DW1"],["HT2"],["HT3"],["CD"]],[["DW1"],["HT1"],["HT2"],["HT3"],["CD"]]];
+const g=(a,b,x)=>{W[a]=W[b]=x};
+g(7,8,[["DW2"],["ST1","2-3 sets"],["CD"]]);g(9,10,[["DW2"],["ST2","2-3 sets"],["CD"]]);
+g(11,12,[["DW2"],["ST1","1 set"],["ST2","1 set"],["HT3"],["CD"]]);
+g(13,14,[["DW3"],["PW1","2-3 sets"],["CD"]]);g(15,16,[["DW3"],["PW2","2-3 sets"],["CD"]]);
+const WU=[["Dynamic Warm Up 3 (Movement Matrix)",B.DW3[1]],["Dynamic Warm Up 4 + Medball",`A Skips|10 m x2|
+Kick the Butt|10 m x2|
+Side Shuffle|10 m x2|
+Cariocas|10 m x2|
+Skaters|10 m x2|
+Toe Touch Extensions|4x|Hips past toes, scapula past heels
+Side Bends|4x|Hips lead
+Rotations|4x|Feet together
+Medball (2-5 kg): Squat to Press|5x2|
+Jump Squat to Press|5x2|
+Pivot to Post|10x|Elbows wide
+Lateral Lunge to Post (left side post)|10x|
+Rainbow Pass (left)|10x|
+Lateral Lunge to Post (right side post)|10x|
+Rainbow Pass (right)|10x|
+Reverse Lunge with Rotation|12x|Alternate legs`],["Dynamic Warm Up 5",`Toe Touch Flexion|x2|Knees straight/Uniform curve of spine
+Squat to Extension holding toes|x2|Push hips up and back, straighten legs
+Knee Plank to Push Up, into High Plank||
+Plank into Downward Dog, into hover|Repeat 5x|Hips high/Push away the ground
+Hover: hold, back & fwd, side to side, circles, back to Downward Dog||
+Plank, then Side Plank (L + R)||Straight lines arms & body
+Child's Pose||Expand ribs/Deep breaths
+Bear Stance: Around the World|2x|No weight shift/Stay centred
+Child's Pose to Lat Stretch Side Bend (L + R)||Hips back to heels
+Bear Stance: Bone Outs||Right hand to left foot, rotate leg under and out
+Bear Stance to Downward Dog||
+Plank jump into Deep Squat||Actively sit in your squat
+Egg Roll to Hollow Body Rocks|5x|Squeeze knees`],["High Threshold 5",`Lunge Matrix||Forward/Side/Back in 1 continuous motion
+180 Medball Jumps||Level 1 short arms/Level 2 long arms
+Contralateral Reach||Reach opposite arm/Bend knee to get low
+Push Up Shoulder Taps||No lateral movement or rotation
+Straight Arm Archer Turns||Stable lower body/Quality turn
+Single Leg Deadlift Pulls||Pelvis parallel to floor/Scaps back
+Skipping HIIT|30 sec x2|High knees/Skiers as fast as you can`],["High Threshold 6",`Squat to Hollow|6 reps|Sit into deep squat/Jump to hollow/Uniform curvature
+Disassociation Twists|30 sec or 20 reps|Upper body square/Lower body & feet twist 90 degrees
+1/2 Kneeling Side Bends|6 reps/direction|Start hip dominant then spine dominant
+Cross Body Lateral Bounds|6 reps|Load hip/Use upper body like a speed skater
+Around the World Push Up|2-3 cycles|Lift a limb, put it down, then push up/No weight shift
+D2 Reverse Lunge|6 reps/side|Hand on opp hip/Lift across body & up while you lunge
+1/2 Get Up|6 reps/side|Keep your eye on your hand/Be fluid with stability
+Skipping|30 sec x2|Forward-backs then twisters/Count & record score`]];
+const BO=[["Kinoga",`L Knee into Chest, rotate hips open and closed|Hip mobility|
+Single Leg Deadlift into aeroplane, back to single leg stance|x5|
+Side lunge to post|x10|
+Reverse Lunge and rotate|Rotational sling|
+Triangle Pose rotation (both sides)||
+High Plank: hover, side to side, fwd/back, circles (L + R)||
+High Plank: Side Plank (L + R)||
+Runner's Lunge to single leg stance||
+R Knee into Chest, rotate hips open and closed|Hip mobility|
+Single Leg Deadlift into aeroplane (add rotations)|x5|
+Side lunge to post|x10|
+Reverse Lunge and rotate|Rotational sling|
+Triangle Pose rotation (both sides)||
+High Plank: hover, side to side, fwd/back, circles (L + R)||
+High Plank: Side Plank (L + R)||
+High Plank jump into deep squat, hands towards face, arms up||`],["Rotational Xperiment",`Deep Squat to Overhead Press with Med Ball|12x|Touch chest on way up
+Med Ball Rotations|12x each side|Elbows out at shoulder height
+Rainbow passes, left leg, med ball|8x|
+Lateral lunge to single leg post, left, press up med ball|8x|
+Rainbow passes, right leg, med ball|8x|
+Lateral lunge to single leg post, right, press up med ball|8x|
+Half kneeling hip flexor stretch, reach hand high, thumb to ceiling (L)|8x|
+Half kneeling hip flexor stretch with rotation, stretch high (L)|8x|
+Half kneeling hip flexor stretch, reach hand high, thumb to ceiling (R)|8x|
+Half kneeling hip flexor stretch with rotation, stretch high (R)|8x|
+Lunge Matrix: forward, 45 degrees, sideways. Lunge, rotate, explode back (L + R)|8x|
+Big stick swings with sequencing|10x each side|Lower, trunk, arms
+Stork Turns|10x each side|Dowel or club for balance. Progress: no club
+Disassociation turns, club across shoulders (L + R)|8x|Lower then trunk
+Burpees on bench|12x|
+Disassociation Planks||Knee to elbow, rotate pelvis with stable upper body
+Lateral Bounds 1-2 stick||Stick the landing
+Deadlift|12x|
+One Arm Snatch: deadlift and arm above head (L + R)|8x|
+Tall kneeling step out, arms extended above head (L + R)|8x|Dowel/club stays stable
+Tall kneeling step out with rotation over knee (L + R)|8x|
+180 jumps|12x|
+Lateral lunge to shoulder press (L + R)|8x|
+Vertical jump, hands on hips|8x|
+Vertical jump with arm swing|8x|
+Pelvic Rotations with FMT, band around hips, rotate away from anchor (L + R)|12x|
+Squat Rotations, med ball outside of knees|6x|
+Squat Rotations, med ball outside knees, throw ball over shoulder (L + R)|12x|
+Side Step ups with rotation, club across shoulders, drive knee across body (L + R)|8x|
+One arm dumbbell squat with rotation and shoulder press (L + R)|8x|`]];
+const INFO=`<h2>Movement Matrix – Jason Glass</h2>
+<p>The Movement Matrix is a perfect 4 min warm up that will prep the body for your power session. Your nervous system will light up when it is put under the challenging change of directions in the sagittal, frontal and transverse plane. We start each movement with the arms overhead holding a light dowel or in a pinch just hold your hands in the air and wave’m like you just don’t care! Having the arms up creates a longer lever that the core has to control during the abrupt change of directions. The goal is to jab and change direction as fast as possible. Great athletes will at first try to keep the dowel in 1 place and move underneath it. This is not the goal of the exercise! The goal is to warm up the body for dynamic movement so have the dowel move or translate with the body. Once you have performed the movement with the hands overhead, resisting movement, it is time to add movement. You have earned the right to rotate! On the rotational movements you want the dowel at chest height and moving horizontally in relation to the floor.</p>
+<p>The goal is to not just move as fast as possible, but instead change direction as fast as possible. Complete the matrix and then progress through your power workouts. It is a great way to warm up the body but more importantly warm up and activate the nervous system! The true benefits of this warm up come from the the challenge put on the core, pelvic control and scapular stability during the changes of direction. During the resisting rotation movements, your arms are overhead to create a longer lever, hence increasing the demands on the stabilizers aforementioned. This warm up will wake you up from your tip to tail. Every muscle, tendon and ligament will be interacting with your CNS to prepare you for your upcoming workout. So stop reading and get to work! You are now permitted to Load and Xplode! Enjoy your session!</p>
+<p class="note">The Movement Matrix exercise list is under Warm-ups (Dynamic Warm Up 3).</p>
+<h2>Jason Glass – Explosive Rotational Power</h2>
+<p>Gathering 3D Motion Capture files from the world’s best golfers has revealed 3 key elements to creating explosive rotational power.</p>
+<ol><li>Sequencing</li><li>Pelvic Powerhouse</li><li>Segmental Stabilization</li></ol>
+<p>Knowing that all three components of rotation have to be present to create an efficient and powerful swing, we need to learn how to train each component and maximize our golfer’s ability to create explosive rotational power (ERP).</p>
+<h3>Sequencing</h3>
+<p>The first key to ERP is sequence. The 3D kinematic sequence graph showed us that a powerful and efficient golf swing requires proper sequencing of each segment of the body in both the loading and unloading phases of the swing. Before we look at the sequencing of rotational sports it is easiest to understand the concept of sequencing in a linear model and then transfer the same principles to the rotary model.</p>
+<p><b>Linear model:</b> The ultimate expression of power is the vertical jump. The sequence of the vertical jump has to be correct to maximize the height of our jump. If you try jumping using your arms as the driver of the movement followed by the legs you will struggle to create any power. We see this same sequence in our high handicappers who lack distance in their golf game. Teaching the proper loading and unloading sequence for the vertical jump will help your student understand the loading and unloading of their golf swing.</p>
+<table><tr><th>Vertical Jump Loading Sequence</th><th>Vertical Jump Unloading Sequence</th></tr><tr><td>Arms</td><td>Legs</td></tr><tr><td>Thorax</td><td>Pelvis</td></tr><tr><td>Pelvis</td><td>Thorax</td></tr><tr><td>Legs</td><td>Arms</td></tr></table>
+<p><b>Rotary model:</b></p>
+<table><tr><th>Golf Swing Loading Sequence</th><th>Golf Swing Unloading Sequence</th></tr><tr><td>Club</td><td>Legs</td></tr><tr><td>Arms</td><td>Pelvis</td></tr><tr><td>Thorax</td><td>Thorax</td></tr><tr><td>Pelvis</td><td>Arms</td></tr><tr><td>Legs</td><td>Club</td></tr></table>
+<p><b>Sequencing Exercises</b></p>
+<p>Olympic lifts, kettlebell exercises, multi jointed lifts and plyometric training all require proper sequencing, speed and timing to be perform properly. When developing exercises to help our athletes understand proper sequencing it is helpful to use weights that would make it difficult to lift if the proper sequence wasn’t initiated. Once they have mastered the sequencing for each exercise you can lighten the loads and encourage speed. Here are some great exercises for teaching your golfer proper sequencing.</p>
+<ul><li>180 jumps</li><li>Upright row</li><li>Kettlebell snatch</li><li>Squat press/rotational squat press</li><li>Vertical Jump</li><li>180 Jumps/ 360 Jumps</li><li>Squat Press (Medball)</li><li>Rotational Squat Press (Medball)</li><li>Single Arm Press w/Rotation (Dumbell)</li><li>Open Close Gap Belt Loop (Dowel)</li></ul>
+<h3>Pelvic Powerhouse</h3>
+<p>At TPI we have 2 screens that focus on proper pelvic movement.</p>
+<ol><li>Pelvic Tilt Test</li><li>Pelvic Rotation Test</li></ol>
+<p>The Pelvic Powerhouse is the combination of these 2 screens and demonstrates impact position of the golf swing. The downswing is initiated with disassociation of the pelvis from the thorax. The pelvis continues to rotate and posteriorly tilt at impact. This movement requires contraction of the abdominals and glutes, the King and Queen of the golf swing.</p>
+<p><b>Pelvic Powerhouse Exercises</b></p>
+<p>To properly teach the pelvic powerhouse you first need to screen your athlete and see if they have sufficient mobility and stability to perform the 2 movements. If they are limited in one or both movement patterns you need to go back to your Removing Limitations phase. If they clear both the pelvic tilt and pelvic rotation tests we can now strengthen and add speed to those movements.</p>
+<ul><li>Band Stork/pelvic rotation turns</li><li>Kettlebell Swings &amp; 180 Swings (Kettlebells)</li><li>Stork Turns (Dowel)</li><li>Open Close Gap (Dowel)</li><li>FMT Pelvic Rotation (FMT)</li><li>FMT Int/Ext Hip Rotation (FMT)</li><li>Plank with Cross Knee Drive</li><li>Medball Shotput (Medballs)</li></ul>
+<h3>Segmental Stabilization</h3>
+<p>The 3D kinematic sequence graph showed us that power is produced by each segment of the body accelerating and decelerating, transferring energy to the next segment. For this transfer of energy to be maximized, the previous segment has to stabilize for the next segment to push off of it. In TPI Fitness Level 2 we learnt how to correct unstable movement patterns by pre-activating the core, moving without core pre-activation, pre-activating with resistance, and finally adding resistance without pre-activation of the core. Now we will add exercises that will make each segment not only stable but also bulletproof.</p>
+<ul><li>Rainbow Pass (Medballs)</li><li>Lateral Lunge with Overhead Press (Medballs)</li><li>1-2-3 Bound and Stick</li><li>Glute Med Wall Press</li><li>Overhead Tall Kneeling Step Outs (Dowel)</li><li>Turkish Get Up (Kettlebells)</li></ul>
+<p>Working with the 3 key elements to Explosive Rotational Power will highlight weaknesses in your athletes’ physical power make up. Once you find an area that they struggle with you will need to spend more time on those particular exercises. Once your athlete has mastered Sequencing, the Pelvic Powerhouse and Segmental Stabilization you will see an increase in power in their golf swing. This newfound power should be effortless and non-conscious. What happens in the gym stays in the gym and should naturally transfer on to the golf course.</p>`;
+let S={sess:3,w:1,s:1,done:{},t:{},tab:"p"};
+try{const r=localStorage.getItem("lx1");if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("lx1",JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const wk=w=>[...Array(S.sess)].every((_,i)=>S.done[w+"|"+(i+1)]);
+function exs(txt,pre){return txt.split("\n").map((l,i)=>{const[n,r,c]=l.split("|"),k=pre+"|"+i;
+return`<div class="ex${S.t[k]?" t":""}" data-k="${k}"><div class="box"></div><div><div class="nm">${esc(n)}</div>${r?`<div class="rp">${esc(r)}</div>`:""}${c?`<div class="cu">${esc(c)}</div>`:""}</div></div>`}).join("")}
+function lists(a,id){return a.map((x,i)=>`<details><summary>${x[0]}</summary>${exs(x[1],id+i)}<div style="padding:0 14px"><button class="btn g" data-clr="${id+i}">Clear ticks</button></div></details>`).join("")}
+function prog(){const w=S.w,s=S.s,dk=w+"|"+s;
+let h=`<div class="chips">${[...Array(16)].map((_,i)=>`<button class="chip${i+1==w?" on":""}${wk(i+1)?" done":""}" data-w="${i+1}">${i+1}</button>`).join("")}</div>
+<h2>Week ${w}</h2><div class="chips">${[...Array(S.sess)].map((_,i)=>`<button class="chip${i+1==s?" on":""}${S.done[w+"|"+(i+1)]?" done":""}" data-s="${i+1}">Session ${i+1}</button>`).join("")}</div>`;
+W[w].forEach((b,bi)=>{const d=B[b[0]];h+=`<div class="blk"><div class="bh"><h3>${d[0]}</h3><span>${b[1]||""}</span></div>${exs(d[1],`${w}|${s}|${bi}`)}</div>`});
+return h+`<button class="btn${S.done[dk]?" dn":""}" data-done="${dk}">${S.done[dk]?"Session done (tap to undo)":"Mark session "+s+" done"}</button>`}
+function bk(){return`<h2>Backup</h2><p>Your ticks save on this phone automatically. To keep a copy, tap Copy progress and paste it into Notes or email it to yourself.</p><button class="btn" data-act="copy">Copy progress</button><div id="ms" class="note"></div><h2>Restore</h2><p>Paste a saved copy below, then tap Restore.</p><textarea id="ta"></textarea><button class="btn g" data-act="rest">Restore</button>
+<h2>Settings</h2><div class="set"><label for="ns">Sessions per week</label><input id="ns" type="number" min="1" max="7" value="${S.sess}"></div>`}
+function draw(){const T={p:prog,w:()=>`<h2>Warm-ups</h2>`+lists(WU,"x"),b:()=>`<h2>Bonus programs</h2>`+lists(BO,"y"),i:()=>INFO,k:bk};
+document.getElementById("m").innerHTML=T[S.tab]();
+document.getElementById("nv").innerHTML=[["p","Program"],["w","Warm-ups"],["b","Bonus"],["i","Info"],["k","Backup"]].map(t=>`<button data-tab="${t[0]}" class="${S.tab==t[0]?"on":""}">${t[1]}</button>`).join("")}
+function msg(t){const e=document.getElementById("ms");if(e)e.textContent=t}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-k],[data-w],[data-s],[data-done],[data-tab],[data-act],[data-clr]");if(!el)return;const d=el.dataset,y=scrollY;
+if(d.k){S.t[d.k]=!S.t[d.k];if(!S.t[d.k])delete S.t[d.k]}
+else if(d.w){S.w=+d.w;S.s=1}else if(d.s)S.s=+d.s
+else if(d.done){S.done[d.done]=!S.done[d.done];if(!S.done[d.done])delete S.done[d.done]}
+else if(d.tab)S.tab=d.tab
+else if(d.clr){Object.keys(S.t).forEach(k=>{if(k.startsWith(d.clr+"|"))delete S.t[k]})}
+else if(d.act=="copy"){const j=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>msg("Copied. Paste it somewhere safe."),()=>{const ta=document.getElementById("ta");ta.value=j;ta.select();msg("Copy failed. The text is in the box below: select it and copy.")});return}
+else if(d.act=="rest"){try{const o=JSON.parse(document.getElementById("ta").value.trim());if(!o.t||!o.done)throw 0;Object.assign(S,o);S.tab="k";save();draw();msg("Restored.")}catch(x){msg("That text isn't a valid backup. Paste the whole copy and try again.")}return}
+save();const op=[...document.querySelectorAll("details[open]")].map(x=>x.firstChild.textContent);draw();document.querySelectorAll("details").forEach(x=>{if(op.includes(x.firstChild.textContent))x.open=true});scrollTo(0,d.tab||d.w||d.s?0:y)});
+document.addEventListener("change",e=>{if(e.target.id=="ns"){const n=Math.max(1,Math.min(7,+e.target.value||3));S.sess=n;if(S.s>n)S.s=1;save()}});
+draw();
+</script></body></html>
